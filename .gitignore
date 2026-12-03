@@ -51,3 +51,7 @@ playwright-report/
 # Responsive image build output
 /public/portfolio-images/
 /src/lib/portfolio-images.generated.json
+
+# Private notes and video exports: never commit or deploy
+/docs/
+/exports/

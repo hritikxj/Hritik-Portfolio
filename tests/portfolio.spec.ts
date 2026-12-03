@@ -364,3 +364,30 @@ test('every project page uses one type scale', async ({ page }) => {
     expect(sizes.h2s, link).toEqual([48]);
   }
 });
+
+test('every page works under the enforced content security policy', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+  expect(routes.length).toBeGreaterThan(6);
+  await page.addInitScript(() => {
+    const blocked: string[] = [];
+    Object.assign(window, { blocked });
+    document.addEventListener('securitypolicyviolation', event => blocked.push(`${event.violatedDirective} ${event.blockedURI}`));
+  });
+  const blocked = () => page.evaluate(() => (window as unknown as { blocked: string[] }).blocked);
+  for (const route of routes) {
+    const response = await page.goto(route);
+    expect(response?.headers()['content-security-policy'], route).toContain("default-src 'self'");
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 700) {
+        window.scrollTo(0, y);
+        await new Promise(done => setTimeout(done, 40));
+      }
+    });
+    expect(await blocked(), route).toEqual([]);
+  }
+  // Prove the listener and the policy both work.
+  await page.evaluate(() => { new Image().src = 'https://example.com/blocked.png'; });
+  await expect.poll(blocked).toEqual(['img-src https://example.com/blocked.png']);
+});

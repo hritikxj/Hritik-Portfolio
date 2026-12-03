@@ -31,4 +31,4 @@ Use Node.js 22 and install the locked dependencies with `npm ci`.
 
 The browser suite covers intro navigation and resizing, reduced motion, category restoration, modal keyboard focus, clipboard failure, no-JavaScript rendering, contrast, narrow screens, and SEO metadata.
 
-Production dependencies have no known audit findings as of 20 October 2026. The full development audit still reports the unpatched `braces` advisory through Next.js's ESLint tooling; there is no patched upstream release. Do not force a downgrade to an incompatible ESLint configuration to suppress it.
+Production and development dependencies have no known audit findings as of 3 December 2026. Dependabot alerts and security updates are on for this repository.
