@@ -47,7 +47,7 @@ export const caseStudies: readonly CaseStudy[] = [
       text: 'The idea, direction and product decisions are mine. I designed and directed it, and built it with AI: Claude Code wrote the code and the learning cards.',
       tools: ['Claude Code'],
     },
-    live: { href: 'https://treeofdesign.pages.dev', label: 'treeofdesign.pages.dev', visits: process.env.VISITS_URL ?? 'https://treeofdesign.pages.dev/api/visits?v=2' },
+    live: { href: 'https://treeofdesign.pages.dev', label: 'treeofdesign.pages.dev', visits: process.env.VISITS_URL ?? 'https://treeofdesign.pages.dev/api/visits?v=3' },
     summary: 'An interactive 3D tree of 590 design terms. Open any one to learn it and see what it connects to.',
     theme: 'desktop',
     hero: artwork('overview.webp', 'Tree of Design in full, with foundations in the roots and topics in the branches', 1600, 1000),
