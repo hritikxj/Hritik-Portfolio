@@ -20,8 +20,8 @@ type CaseStudy = {
   stack?: readonly string[];
   /** Replaces the standard build note when a project was made another way. */
   build?: { lead: string; text: string; tools?: readonly string[] };
-  /** The public address, for projects people can open and use. */
-  live?: { href: string; label: string };
+  /** The public address, for projects people can open and use. `visits` returns its running total as { total }. */
+  live?: { href: string; label: string; visits?: string };
   theme: 'pine' | 'gold' | 'indigo' | 'print' | 'lab' | 'peach' | 'desktop' | 'mobile';
   cover?: string;
   hero: Artwork;
@@ -41,13 +41,13 @@ export const caseStudies: readonly CaseStudy[] = [
     title: 'Tree of Design',
     category: 'UI/UX',
     discipline: 'Interactive tool · Web',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas 2D', 'Node.js', 'Cloudflare Pages', 'Cloudflare Web Analytics'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas 2D', 'Node.js'],
     build: {
       lead: 'Live web tool.',
       text: 'The idea, direction and product decisions are mine. I designed and directed it, and built it with AI: Claude Code wrote the code and the learning cards.',
       tools: ['Claude Code'],
     },
-    live: { href: 'https://treeofdesign.pages.dev', label: 'treeofdesign.pages.dev' },
+    live: { href: 'https://treeofdesign.pages.dev', label: 'treeofdesign.pages.dev', visits: process.env.VISITS_URL ?? 'https://treeofdesign.pages.dev/api/visits' },
     summary: 'An interactive 3D tree of 590 design terms. Open any one to learn it and see what it connects to.',
     theme: 'desktop',
     hero: artwork('overview.webp', 'Tree of Design in full, with foundations in the roots and topics in the branches', 1600, 1000),

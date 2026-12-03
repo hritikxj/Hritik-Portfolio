@@ -9,12 +9,14 @@
 .details dl { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
 .details dt { font-weight: 650; }
 
+.liveRow { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: .9rem; }
+.liveRow p { margin: 0; }
+
 .live {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
   min-height: 44px;
-  margin-top: .9rem;
   padding: 0 1.15rem;
   border-radius: 999px;
   background: var(--color-ink);
