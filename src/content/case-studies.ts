@@ -78,7 +78,6 @@ export const caseStudies: readonly CaseStudy[] = [
         artwork: artwork('phone.webp', 'Three phone screens: the whole tree, the Kerning card and the Browse list', 1600, 1000),
       },
     ],
-    note: 'Which terms count as foundations is an editorial choice. The cards were fact-checked with AI, not by an outside expert.',
   },
   {
     slug: 'farebird',
