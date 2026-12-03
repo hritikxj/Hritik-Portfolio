@@ -28,7 +28,7 @@ export default function VisitCounter({ total }: { total: number }) {
           </span>
         ) : <span key={text.length - i} className={styles.comma}>{character}</span>)}
       </span>
-      <span className={styles.label}>{total === 1 ? 'visit' : 'visits'} and counting</span>
+      <span className={styles.label}>{total === 1 ? 'visit' : 'visits'}. Yours is next.</span>
     </p>
   );
 }
