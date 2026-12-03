@@ -18,6 +18,7 @@ const blurbs: Record<string, string> = {
   'og-kombucha': 'A label system for three kombucha flavours.',
   fino: 'A macOS reference browser for creative people.',
   farebird: 'An Android app that watches bus fares for you.',
+  'tree-of-design': 'An interactive 3D tree of 590 connected design terms.',
   typehaus: 'A macOS font browser for comparing type in context.',
   fileshuttle: 'Copy or move files between two phones over USB.',
   'digital-buddy': 'An on-device AI companion for Android.',
@@ -85,8 +86,8 @@ export const projects: readonly Project[] = [
 /** Curated order for the default “Selected” view; also drives next-project links. */
 export const selectedLinks = [
   '/work/clarity-labs', '/work/fino', '/social-media-creatives',
-  '/work/og-kombucha', '/work/farebird', '/dash',
-  '/nothing', '/work/typehaus', '/purr-pantry',
+  '/work/tree-of-design', '/work/og-kombucha', '/work/farebird',
+  '/dash', '/nothing', '/work/typehaus', '/purr-pantry',
 ] as const;
 
 export const orderedProjects: readonly Project[] = [

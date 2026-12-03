@@ -97,6 +97,12 @@ export const summaries: Record<string, ProjectSummary> = {
     made: 'A single screen that follows the job: connect, choose files, then copy or move.',
     last: { label: 'Outcome', text: 'A working Android app, version 1.7.' },
   },
+  '/work/tree-of-design': {
+    brief: 'Design has hundreds of terms, and lists never show how they relate. Put them in one place people can explore.',
+    role: 'Designer and director. The idea, direction and product decisions are mine.',
+    made: 'A 3D tree of 590 terms, with learning cards, live demos, search and a path finder.',
+    last: { label: 'Outcome', text: 'Live at treeofdesign.pages.dev, with 1,262 connections between terms.' },
+  },
   '/work/digital-buddy': {
     brief: 'An AI companion that runs on the phone and lets you control what it remembers.',
     role: builtRole,

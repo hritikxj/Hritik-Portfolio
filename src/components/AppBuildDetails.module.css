@@ -8,3 +8,20 @@
 .details p { margin-bottom: .35rem; }
 .details dl { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
 .details dt { font-weight: 650; }
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin-top: .9rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-off-white);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .3s;
+}
+.live:hover { opacity: .85; }
+.live:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }

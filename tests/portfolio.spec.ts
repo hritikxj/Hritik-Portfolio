@@ -294,7 +294,7 @@ test('every case study uses the site palette in light and dark', async ({ page }
 });
 
 test('every case study opens on the work, then a four-part summary', async ({ page }) => {
-  const links = ['/work/clarity-labs', '/work/fino', '/social-media-creatives', '/work/og-kombucha', '/work/farebird', '/dash', '/nothing', '/work/typehaus', '/purr-pantry', '/dove', '/work/seekh-saathi', '/work/ajji-kairuchi', '/work/byraam-realty', '/work/fileshuttle', '/work/digital-buddy'];
+  const links = ['/work/clarity-labs', '/work/fino', '/social-media-creatives', '/work/og-kombucha', '/work/farebird', '/dash', '/nothing', '/work/typehaus', '/purr-pantry', '/dove', '/work/seekh-saathi', '/work/ajji-kairuchi', '/work/byraam-realty', '/work/fileshuttle', '/work/digital-buddy', '/work/tree-of-design'];
   for (const link of links) {
     await page.goto(link);
     const summary = page.getByRole('region', { name: 'Project at a glance' });
@@ -349,7 +349,7 @@ test('the work heading names the chosen category', async ({ page }) => {
 });
 
 test('every project page uses one type scale', async ({ page }) => {
-  const links = ['/work/clarity-labs', '/work/fino', '/social-media-creatives', '/work/og-kombucha', '/work/farebird', '/dash', '/nothing', '/work/typehaus', '/purr-pantry', '/dove', '/work/seekh-saathi', '/work/ajji-kairuchi', '/work/byraam-realty', '/work/fileshuttle', '/work/digital-buddy'];
+  const links = ['/work/clarity-labs', '/work/fino', '/social-media-creatives', '/work/og-kombucha', '/work/farebird', '/dash', '/nothing', '/work/typehaus', '/purr-pantry', '/dove', '/work/seekh-saathi', '/work/ajji-kairuchi', '/work/byraam-realty', '/work/fileshuttle', '/work/digital-buddy', '/work/tree-of-design'];
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const link of links) {
     await page.goto(link);

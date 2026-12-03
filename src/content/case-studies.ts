@@ -18,6 +18,10 @@ type CaseStudy = {
   discipline: string;
   summary: string;
   stack?: readonly string[];
+  /** Replaces the standard build note when a project was made another way. */
+  build?: { lead: string; text: string; tools?: readonly string[] };
+  /** The public address, for projects people can open and use. */
+  live?: { href: string; label: string };
   theme: 'pine' | 'gold' | 'indigo' | 'print' | 'lab' | 'peach' | 'desktop' | 'mobile';
   cover?: string;
   hero: Artwork;
@@ -31,6 +35,51 @@ type CaseStudy = {
 const artwork = (file: string, alt: string, width: number, height: number): Artwork => ({ file, alt, width, height });
 
 export const caseStudies: readonly CaseStudy[] = [
+  {
+    slug: 'tree-of-design',
+    video: { name: 'tree-of-design', label: 'Tree of Design growing, opening terms, searching and tracing a route between two of them' },
+    title: 'Tree of Design',
+    category: 'UI/UX',
+    discipline: 'Interactive tool · Web',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas 2D', 'Node.js', 'Cloudflare Pages', 'Cloudflare Web Analytics'],
+    build: {
+      lead: 'Live web tool.',
+      text: 'The idea, direction and product decisions are mine. I designed and directed it, and built it with AI: Claude Code wrote the code and the learning cards.',
+      tools: ['Claude Code'],
+    },
+    live: { href: 'https://treeofdesign.pages.dev', label: 'treeofdesign.pages.dev' },
+    summary: 'An interactive 3D tree of 590 design terms. Open any one to learn it and see what it connects to.',
+    theme: 'desktop',
+    hero: artwork('overview.webp', 'Tree of Design in full, with foundations in the roots and topics in the branches', 1600, 1000),
+    features: [
+      {
+        title: 'From a web to a tree',
+        copy: 'The first version was a web in fifteen colours, and every dot competed for attention. I changed it to a tree: foundations in the roots, disciplines on the trunk, topics in the branches. Connections stay hidden until you ask for them.',
+        artwork: artwork('first-version.webp', 'The first version, a web of design terms in many colours', 1600, 1000),
+      },
+      {
+        title: 'One term, its neighbours',
+        copy: 'Opening a term dims the tree and lights up its connections. The card explains what it is, why it matters and how it is used, then gives a reason for each link.',
+        artwork: artwork('kerning.webp', 'Kerning selected, with blue threads to related terms and its learning card', 1600, 1000),
+      },
+      {
+        title: 'See it, then read it',
+        copy: 'Some ideas are quicker to see than to read, so 47 terms have a small demo. On Contrast, a slider changes the text and shows its WCAG ratio.',
+        artwork: artwork('contrast.webp', 'The Contrast card with its slider showing a live contrast ratio', 1600, 1000),
+      },
+      {
+        title: 'How are these related?',
+        copy: 'Pick two terms and the tool traces a route between them. Kerning reaches Bauhaus through Wordmark, Logo, Paul Rand and Modernism.',
+        artwork: artwork('path.webp', 'A route from Kerning to Bauhaus traced across the tree and listed in the card', 1600, 1000),
+      },
+      {
+        title: 'Names you can tap',
+        copy: 'On a phone, tapping a name opened the nearest topic. Names are now targets themselves, and Back returns to the same zoom and angle. In emulated touch tests, a tap on a name went from 0 of 24 correct to 22 of 22.',
+        artwork: artwork('phone.webp', 'Three phone screens: the whole tree, the Kerning card and the Browse list', 1600, 1000),
+      },
+    ],
+    note: 'Which terms count as foundations is an editorial choice. The cards were fact-checked with AI, not by an outside expert.',
+  },
   {
     slug: 'farebird',
     video: { name: 'farebird', label: 'Farebird running on Android: refreshing fares, opening a route and its departures' },

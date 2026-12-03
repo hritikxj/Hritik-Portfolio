@@ -92,7 +92,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
           )}
           <ProjectSummary link={`/work/${study.slug}`} className="mt-10 md:mt-14" />
-          {study.stack && <div className={styles.build}><AppBuildDetails stack={study.stack} /></div>}
+          {study.stack && <div className={styles.build}><AppBuildDetails stack={study.stack} build={study.build} live={study.live} /></div>}
         </header>
         <div className={styles.body}>
           {study.slug === 'clarity-labs' && <ClarityGuidelines />}
