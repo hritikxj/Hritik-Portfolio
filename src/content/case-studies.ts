@@ -53,9 +53,9 @@ export const caseStudies: readonly CaseStudy[] = [
     hero: artwork('overview.webp', 'Tree of Design in full, with foundations in the roots and topics in the branches', 1600, 1000),
     features: [
       {
-        title: 'From a web to a tree',
-        copy: 'The first version was a web in fifteen colours, and every dot competed for attention. I changed it to a tree: foundations in the roots, disciplines on the trunk, topics in the branches. Connections stay hidden until you ask for them.',
-        artwork: artwork('first-version.webp', 'The first version, a web of design terms in many colours', 1600, 1000),
+        title: 'Start at the roots',
+        copy: 'Foundations sit in the roots, disciplines on the trunk and topics in the branches, so there is a clear place to begin. Connections stay hidden until you ask for them.',
+        artwork: artwork('overview.webp', 'The whole tree with its list of roots, trunk and branches', 1600, 1000),
       },
       {
         title: 'One term, its neighbours',
@@ -74,7 +74,7 @@ export const caseStudies: readonly CaseStudy[] = [
       },
       {
         title: 'Names you can tap',
-        copy: 'On a phone, tapping a name opened the nearest topic. Names are now targets themselves, and Back returns to the same zoom and angle. In emulated touch tests, a tap on a name went from 0 of 24 correct to 22 of 22.',
+        copy: 'On a phone, every name on the tree is a tap target, so you don’t have to hit a tiny dot. Back returns to the same zoom and angle, and a card closes by pulling it down.',
         artwork: artwork('phone.webp', 'Three phone screens: the whole tree, the Kerning card and the Browse list', 1600, 1000),
       },
     ],
