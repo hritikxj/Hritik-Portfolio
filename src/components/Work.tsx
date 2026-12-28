@@ -33,8 +33,7 @@ function ProjectCard({ project, index, category }: {
           fill
           className="object-cover transition-transform duration-[1.1s] ease-out-soft motion-safe:group-hover:scale-[1.035]"
           sizes='(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) calc((100vw - 120px) / 3), 420px'
-          loading={index < 2 ? 'eager' : 'lazy'}
-          fetchPriority={index === 0 ? 'high' : 'auto'}
+          loading="lazy"
         />
         {project.built && (
           <span className="absolute left-3 top-3 rounded-full bg-off-white/90 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur-sm">

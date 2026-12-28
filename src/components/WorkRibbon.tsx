@@ -44,7 +44,7 @@ const BASE_SPEED = 19;
 const SCROLL_BOOST = 0.35;
 const ROW_SPEED = [1, 0.8];
 
-function Tile({ piece, hidden }: { piece: Piece; hidden: boolean }) {
+function Tile({ piece, hidden, eager }: { piece: Piece; hidden: boolean; eager: boolean }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <li className="shrink-0">
@@ -57,9 +57,9 @@ function Tile({ piece, hidden }: { piece: Piece; hidden: boolean }) {
           src={piece.src}
           alt={hidden ? '' : `${piece.title}, ${piece.kind}`}
           fill
-          sizes="(min-width: 1024px) 360px, 240px"
+          sizes="(min-width: 1024px) 315px, (min-width: 640px) 240px, 170px"
           quality={75}
-          loading="eager"
+          loading={eager ? 'eager' : 'lazy'}
           fetchPriority="low"
           draggable={false}
           style={piece.focus ? { objectPosition: piece.focus } : undefined}
@@ -195,7 +195,7 @@ export default function WorkRibbon() {
               className="ribbon-track flex w-max list-none gap-3.5 md:gap-5"
             >
               {[false, true].map(hidden => row.map(piece => (
-                <Tile key={`${hidden}-${piece.src}`} piece={piece} hidden={hidden} />
+                <Tile key={`${hidden}-${piece.src}`} piece={piece} hidden={hidden} eager={!hidden} />
               )))}
             </ul>
           </div>

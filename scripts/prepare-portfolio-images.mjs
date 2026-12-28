@@ -55,7 +55,13 @@ async function makeImageEntry(path) {
     }
   }
 
-  return [source, { key, width }];
+  // The image's average colour, shown while it loads so nothing looks empty. Skipped for
+  // images with see-through areas, where a colour behind them would stay visible.
+  const stats = await sharp(input).stats();
+  if (!stats.isOpaque) return [source, { key, width }];
+  const { r, g, b } = stats.dominant;
+  const color = '#' + [r, g, b].map(value => value.toString(16).padStart(2, '0')).join('');
+  return [source, { key, width, color }];
 }
 
 const images = (await findImages(publicDirectory)).sort();

@@ -1,6 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import generatedImages from '@/lib/portfolio-images.generated.json';
+
+const images: Record<string, { key: string; width: number }> = generatedImages;
+
+// The still frame is drawn as a background, not a poster attribute, so only the visible
+// theme's copy downloads (browsers skip backgrounds of hidden elements), and phones get a
+// smaller copy.
+function posterStyle(name: string, theme: string): CSSProperties {
+  const file = `/videos/${name}-${theme}.webp`, image = images[file];
+  const at = (width: number) => `url(${image ? `/portfolio-images/${image.key}/${Math.min(width, image.width)}.webp` : file})`;
+  return { '--poster-sm': at(1080), '--poster-lg': at(1600) } as CSSProperties;
+}
 
 type Props = {
   /** File stem in /public/videos, e.g. "fino" for fino-light.mp4 and fino-dark.mp4. */
@@ -75,7 +87,7 @@ export default function AppVideo({ name, label, className = '' }: Props) {
           key={theme}
           ref={element => { videos.current[theme] = element; }}
           className={`app-video-${theme} block aspect-[16/10] w-full`}
-          poster={`/videos/${name}-${theme}.webp`}
+          style={posterStyle(name, theme)}
           muted
           loop
           playsInline
